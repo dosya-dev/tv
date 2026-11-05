@@ -1,0 +1,46 @@
+{
+  "name": "dosya-tv",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "EXPO_TV=1 expo start",
+    "prebuild:tv": "EXPO_TV=1 expo prebuild --clean",
+    "ios": "EXPO_TV=1 expo run:ios",
+    "android": "EXPO_TV=1 expo run:android",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "expo": "56.0.24",
+    "expo-constants": "56.0.27",
+    "expo-device": "56.0.4",
+    "expo-font": "56.0.7",
+    "expo-image": "56.0.13",
+    "expo-keep-awake": "56.0.3",
+    "expo-localization": "~56.0.6",
+    "expo-secure-store": "56.0.4",
+    "expo-status-bar": "56.0.4",
+    "expo-video": "56.1.4",
+    "qrcode-generator": "1.4.4",
+    "react": "19.2.3",
+    "react-native": "npm:react-native-tvos@0.85.3-3",
+    "react-native-svg": "15.15.4"
+  },
+  "overrides": {
+    "react-native": "npm:react-native-tvos@0.85.3-3"
+  },
+  "expo": {
+    "install": {
+      "exclude": [
+        "react-native"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@react-native-tvos/config-tv": "0.1.7",
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

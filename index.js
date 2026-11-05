@@ -1,0 +1,5 @@
+import "./src/i18n/intl-setup";
+import { registerRootComponent } from "expo";
+import App from "./src/ui/App";
+
+registerRootComponent(App);
