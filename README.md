@@ -1,5 +1,7 @@
 # dosya for TV
 
+dosya.dev is cloud storage for photographers, video editors and small teams who work with large files, with no download fees.
+
 The [dosya.dev](https://dosya.dev) app for Apple TV and Android TV. Sign in
 with a QR code from your phone, then browse and play your photos and videos
 on the big screen: Home, Photos, Videos, Folders, Favourites, Smart Search,
