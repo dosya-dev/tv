@@ -30,7 +30,7 @@ export function WorkspaceIcon({ workspace, size }: { workspace: Workspace | null
     >
       {showImage && workspace ? (
         <Image
-          source={{ uri: api.absoluteUrl(`/api/workspaces/${workspace.id}/icon`), headers: authHeaders() }}
+          source={{ uri: api.workspaceIconUrl(workspace.id), headers: authHeaders() }}
           style={{ width: "100%", height: "100%" }}
           contentFit="cover"
           cachePolicy="disk"

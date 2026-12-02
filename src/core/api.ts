@@ -160,9 +160,28 @@ export class DosyaTvApi {
     return this.http.url(`/api/files/${encodeURIComponent(id)}/thumb`, { w, version });
   }
 
-  /** continue-watching `poster_url` is relative (`/api/files/:id/thumb?w=512&version=N`). */
-  absoluteUrl(pathOrUrl: string): string {
-    return /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : this.http.url(pathOrUrl);
+  /**
+   * Resolves a URL the server handed us (continue-watching `poster_url`, today
+   * always a relative `/api/files/:id/thumb?w=512&version=N`) for a request
+   * that will carry the bearer header. A relative path resolves against the
+   * API; an absolute URL is accepted only on the API's own origin (same scheme,
+   * host and port). Anything else - another host, http://, //host, data:,
+   * javascript: - returns null, so the caller builds its own URL and the token
+   * never goes to a host that is not dosya's API. (Strix finding, CWE-201.)
+   * Plain string checks, not `URL`: React Native's URL lacks `origin`.
+   */
+  apiUrl(pathOrUrl: string): string | null {
+    const isAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(pathOrUrl) || pathOrUrl.startsWith("//");
+    if (!isAbsolute) return this.http.url(pathOrUrl);
+    const origin = /^(https?:\/\/[^/?#]+)/i.exec(this.http.baseUrl)?.[1]?.toLowerCase();
+    if (!origin) return null;
+    const lower = pathOrUrl.toLowerCase();
+    return lower === origin || lower.startsWith(`${origin}/`) || lower.startsWith(`${origin}?`) ? pathOrUrl : null;
+  }
+
+  /** A workspace's icon image; send it with the bearer header. */
+  workspaceIconUrl(workspaceId: string): string {
+    return this.http.url(`/api/workspaces/${encodeURIComponent(workspaceId)}/icon`);
   }
 
   /** Playback URL (Range, bearer header). Never download-url: plan §6. */

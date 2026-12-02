@@ -143,7 +143,7 @@ describe("HttpClient", () => {
 
   it("continue-watching poster_url (relative) resolves against the API origin", () => {
     const t = setup([]);
-    expect(t.api.absoluteUrl("/api/files/f1/thumb?w=512&version=3")).toBe("https://api.example.test/api/files/f1/thumb?w=512&version=3");
+    expect(t.api.apiUrl("/api/files/f1/thumb?w=512&version=3")).toBe("https://api.example.test/api/files/f1/thumb?w=512&version=3");
   });
 
   it("fetch failures become network errors", async () => {

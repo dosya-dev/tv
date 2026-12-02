@@ -55,7 +55,9 @@ export function Thumb({
     <Image
       style={style as StyleProp<ImageStyle>}
       source={{
-        uri: uri ? api.absoluteUrl(uri) : api.thumbUrl(fileId, width, version),
+        // A poster URL off dosya's API is ignored (apiUrl -> null): the bearer
+        // header below must only ever go to the API.
+        uri: (uri ? api.apiUrl(uri) : null) ?? api.thumbUrl(fileId, width, version),
         headers: authHeaders(),
       }}
       placeholder={
