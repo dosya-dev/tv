@@ -22,14 +22,14 @@ const config: ExpoConfig = {
   // built and uploaded with local Xcode, not EAS.
   slug: "dosya-mobile",
   scheme: "dosya-tv",
-  version: "1.0.0",
+  version: "1.0.1",
   orientation: "landscape",
   userInterfaceStyle: "dark",
   backgroundColor: "#131313",
   icon: "./assets/icon.png",
   ios: {
     bundleIdentifier: "dev.dosya.app",
-    buildNumber: "2",
+    buildNumber: "3",
     config: { usesNonExemptEncryption: false },
   },
   android: {

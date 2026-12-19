@@ -1,6 +1,6 @@
 {
   "name": "dosya-tv",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "private": true,
   "main": "index.js",
   "scripts": {
@@ -12,7 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "expo": "58.1.1",
+    "expo": "56.0.24",
     "expo-constants": "56.0.27",
     "expo-device": "56.0.4",
     "expo-font": "56.0.7",
