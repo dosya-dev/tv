@@ -98,7 +98,7 @@ export function FolderScreen({ folderId, title, trail, asSection = false }: { fo
               {crumbs.map((c, i) => (
                 <React.Fragment key={`${c}${i}`}>
                   {i > 0 ? <Icon name="chevronRight" size={14} strokeWidth={2} color={colors.muted} /> : null}
-                  <Text style={type(22, 400, { color: colors.muted })}>{c}</Text>
+                  <Text style={type(22, 400, { color: colors.muted, flexShrink: 1 })} numberOfLines={1}>{c}</Text>
                 </React.Fragment>
               ))}
             </View>
